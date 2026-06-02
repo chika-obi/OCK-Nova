@@ -36,7 +36,9 @@ import {
   Shield,
   Settings,
   Sliders,
-  Gauge
+  Gauge,
+  Download,
+  Image
 } from 'lucide-react';
 
 const TECH_STACK_DOMAINS = [
@@ -227,6 +229,7 @@ export default function App() {
   const [selectedMember, setSelectedMember] = useState<{name: string, role: string, bio: string, image: string, details: string[]} | null>(null);
   const [view, setView] = useState<'home' | 'portfolio' | 'about' | 'contact'>('home');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [servicesFilter, setServicesFilter] = useState<'all' | 'tech' | 'branding'>('all');
 
   // Form states for the dedicated Reach portal
   const [briefForm, setBriefForm] = useState({
@@ -252,6 +255,14 @@ export default function App() {
 
   // Tech stack active category state
   const [activeTechDomain, setActiveTechDomain] = useState<string>('architecture');
+
+  // Filtered services for Core Capabilities section & Portfolio view
+  const filteredServices = SERVICES.filter(service => {
+    if (servicesFilter === 'all') return true;
+    if (servicesFilter === 'tech') return ['software', 'ml', 'research', 'training'].includes(service.id);
+    if (servicesFilter === 'branding') return ['branding', 'visibility'].includes(service.id);
+    return true;
+  });
 
   // Computed parameters for Strategic Configurator
   const getConfigParams = () => {
@@ -340,6 +351,294 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
 
     setView('contact');
     scrollToTop();
+  };
+
+  const handleDownloadConfigPNG = () => {
+    try {
+      // Create high-resolution offscreen canvas (800 x 1000)
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Dark futuristic corporate gradient background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, 1000);
+      bgGrad.addColorStop(0, '#040404');
+      bgGrad.addColorStop(0.5, '#0b0b0b');
+      bgGrad.addColorStop(1, '#020202');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 800, 1000);
+
+      // Fine golden coordinate grids for a technical premium aesthetic
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.08)';
+      ctx.lineWidth = 1;
+      for (let i = 50; i < 800; i += 75) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 1000);
+        ctx.stroke();
+      }
+      for (let j = 50; j < 1000; j += 75) {
+        ctx.beginPath();
+        ctx.moveTo(0, j);
+        ctx.lineTo(800, j);
+        ctx.stroke();
+      }
+
+      // Elegant double border layout frame
+      ctx.strokeStyle = '#c5a059'; // OCK gold
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 20, 760, 960);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(26, 26, 748, 948);
+
+      // Corner technical nodes
+      ctx.fillStyle = '#c5a059';
+      [[20, 20], [780, 20], [20, 980], [780, 980]].forEach(([cx, cy]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Header Brand Identification
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 30px "Space Grotesk", sans-serif';
+      ctx.fillText('OCK GLOBAL LIMITED', 50, 85);
+
+      ctx.fillStyle = '#777777';
+      ctx.font = '900 10px "JetBrains Mono", monospace';
+      ctx.fillText('DEFINING THE ECOSYSTEM FRONTIER // INTEGRATED DESIGN SPECIFICATIONS', 50, 110);
+
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(50, 126);
+      ctx.lineTo(750, 126);
+      ctx.stroke();
+
+      // Top right meta telemetry fields
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('STATUS: SYN CHRONIZED INTEGRATED', 750, 75);
+      ctx.fillStyle = '#666666';
+      ctx.fillText('INDEX_ID: OCK-STRATEGIC-9B', 750, 95);
+      ctx.fillText(`SYSTEM STAMP: ${new Date().toLocaleDateString()}`, 750, 115);
+      ctx.textAlign = 'left';
+
+      // Strategic Card Labeling
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.fillRect(50, 155, 700, 75);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(50, 155, 700, 75);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px "Space Grotesk", sans-serif';
+      ctx.fillText('STRATEGIC CONFIGURATION SPEC CARD', 74, 198);
+
+      // Secure badge marker
+      ctx.fillStyle = '#c5a059';
+      ctx.fillRect(660, 175, 70, 32);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('SECURED', 670, 195);
+
+      // Section 1: Selections Indices Header
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 13px "JetBrains Mono", monospace';
+      ctx.fillText('01 // PRIMARY CONFIGURATION METRICS INPUT', 50, 275);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(50, 285);
+      ctx.lineTo(750, 285);
+      ctx.stroke();
+
+      // Fetch dynamic service strings map
+      const formattedDomainMap: Record<string, string> = {
+        software: 'Software Development',
+        ml: 'Machine Learning',
+        research: 'Research & Strategy',
+        training: 'Training & Workshops',
+        branding: 'Brand Identity',
+        visibility: 'Digital Visibility'
+      };
+
+      const selectedSpheresText = calcServices.length > 0
+        ? calcServices.map(s => formattedDomainMap[s] || s).join(', ')
+        : 'General Engineering Protocol Default';
+
+      // Card Element 1: Service Spheres
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+      ctx.fillRect(50, 310, 700, 82);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.strokeRect(50, 310, 700, 82);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 10px "Space Grotesk", sans-serif';
+      ctx.fillText('SELECTED TARGET SERVICES', 70, 336);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(selectedSpheresText, 70, 366);
+
+      // Card Element 2: Architectural Rigor
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+      ctx.fillRect(50, 412, 340, 82);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.strokeRect(50, 412, 340, 82);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 10px "Space Grotesk", sans-serif';
+      ctx.fillText('ARCHITECTURAL RIGOR LEVEL', 70, 438);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 17px sans-serif';
+      const rigorLabel = calcComplexity === 'mvp' ? 'MVP INSTANT PROTOCOL' : calcComplexity === 'growth' ? 'SME INTEGRATION INITIATIVE' : 'LEGACY ENTERPRISE MULTI-NODE SLA';
+      ctx.fillText(rigorLabel, 70, 468);
+
+      // Card Element 3: Delivery Speed
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+      ctx.fillRect(410, 412, 340, 82);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.15)';
+      ctx.strokeRect(410, 412, 340, 82);
+
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 10px "Space Grotesk", sans-serif';
+      ctx.fillText('DELIVERY SPEED PRIORITY', 430, 438);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(calcPriority === 'standard' ? 'STANDARD VELOCITY SLA' : 'EXPEDITED CRITICAL PATH SLA', 430, 468);
+
+      // Section 2: Computed Telemetry Results Header
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 13px "JetBrains Mono", monospace';
+      ctx.fillText('02 // COMPUTED STATE ALIGNMENT TELEMETRY', 50, 545);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(50, 555);
+      ctx.lineTo(750, 555);
+      ctx.stroke();
+
+      // Output boxes
+      // Weeks card
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(50, 580, 340, 92);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.18)';
+      ctx.strokeRect(50, 580, 340, 92);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('CORE SLA WEEKS', 70, 606);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(`${configValues.weeks} WEEKS ASSIGNED`, 70, 644);
+
+      // Target SLA level card
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(410, 580, 340, 92);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.18)';
+      ctx.strokeRect(410, 580, 340, 92);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('TARGET SLA RATING', 430, 606);
+      ctx.fillStyle = '#2dd4bf'; // teal
+      ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      ctx.fillText(configValues.reliability, 430, 644);
+
+      // Sever threads card
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(50, 694, 340, 92);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.18)';
+      ctx.strokeRect(50, 694, 340, 92);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('COMPUTE THREADS OVERVIEW', 70, 720);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(`${configValues.threads} CORES MULTITHREADED`, 70, 758);
+
+      // Capital investment band card
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(410, 694, 340, 92);
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.18)';
+      ctx.strokeRect(410, 694, 340, 92);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('CAPITAL INDEX ALLOCATION', 430, 720);
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 19px "Space Grotesk", sans-serif';
+      ctx.fillText(`${configValues.budgetLabel} Tier`, 430, 758);
+
+      // Density Gauge
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+      ctx.fillRect(50, 814, 700, 64);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeRect(50, 814, 700, 64);
+
+      ctx.fillStyle = '#666666';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('RESOURCE DENSITY STATE SPECTROMETER', 70, 836);
+
+      const densityScore = Math.min(100, Math.round((configValues.costEstimate / 150000) * 100));
+      ctx.fillText(`${densityScore}% COHERENCY LOAD`, 680, 836);
+
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(70, 848, 660, 12);
+
+      const barGrad = ctx.createLinearGradient(70, 0, 730, 0);
+      barGrad.addColorStop(0, '#5f491c');
+      barGrad.addColorStop(0.5, '#c5a059');
+      barGrad.addColorStop(1, '#ffdf9e');
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(70, 848, (660 * densityScore) / 100, 12);
+
+      // Section double separation line
+      ctx.strokeStyle = 'rgba(197, 160, 89, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(50, 905);
+      ctx.lineTo(750, 905);
+      ctx.stroke();
+
+      // Certificate layout bottom footer description
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText('OCK COMPILATION PROTOCOLS CERTIFICATION © 2026', 50, 925);
+      ctx.fillStyle = '#555555';
+      ctx.fillText('ALL COMPUTED ALLOCATIONS REGISTER SECURELY TO THE PARALLEL BRIEF HOST', 50, 938);
+      ctx.fillStyle = 'rgba(197, 160, 89, 0.55)';
+      ctx.fillText('OCK GLOBAL COUNCIL VERIFIED SEAL INTAKE GUARANTEE', 50, 951);
+
+      // Certified boundary stamp
+      ctx.strokeStyle = '#c5a059';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(710, 942, 22, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 5.5px sans-serif';
+      ctx.fillText('OCK GLOBAL', 690, 937);
+      ctx.fillText('VERIFIED', 693, 945);
+      ctx.fillText('COUNCIL', 694, 953);
+
+      // Export as a high-quality downloadable PNG image
+      const rawUrl = canvas.toDataURL('image/png');
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.download = `OCK_Config_Card_${calcComplexity}_${calcPriority}.png`;
+      downloadAnchor.href = rawUrl;
+      downloadAnchor.click();
+    } catch (err) {
+      console.error('Failed to generate PNG project configuration summary:', err);
+    }
   };
 
   const handleDownloadPDF = (formToUse = briefForm) => {
@@ -526,6 +825,17 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
     }
   };
 
+  const handleInitiateBrief = (project: typeof SERVICES[number]) => {
+    setSelectedProject(null);
+    setBriefForm(prev => ({
+      ...prev,
+      domain: project.name,
+      notes: `Interested in initiating a project brief for: ${project.name}.\n\nCore Selected Scope Includes:\n${project.scope.map(s => `• ${s}`).join('\n')}\n\nLet's align and coordinate on options.`
+    }));
+    setView('contact');
+    scrollToTop();
+  };
+
   return (
     <div className="min-h-screen relative overflow-hidden selection:bg-gold selection:text-black">
       {/* Texture and Overlay Glow */}
@@ -565,7 +875,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
               <button
                 key={item.id}
                 onClick={() => { setView(item.id as any); scrollToTop(); }}
-                className={`text-[10px] font-black uppercase tracking-[0.3em] transition-all hover:text-gold ${view === item.id ? 'text-gold' : 'text-zinc-500'}`}
+                className={`text-[10px] font-black uppercase tracking-[0.3em] transition-all hover:text-gold cursor-pointer ${view === item.id ? 'text-gold' : 'text-zinc-500'}`}
               >
                 {item.label}
               </button>
@@ -573,7 +883,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
             <div className="w-[1px] h-3 bg-white/10" />
             <button 
               onClick={() => { setView('contact'); scrollToTop(); }}
-              className={`text-[10px] font-black uppercase tracking-[0.3em] transition-all hover:text-gold ${view === 'contact' ? 'text-gold animate-none' : 'text-zinc-500 animate-pulse'}`}
+              className={`text-[10px] font-black uppercase tracking-[0.3em] transition-all hover:text-gold cursor-pointer ${view === 'contact' ? 'text-gold animate-none' : 'text-zinc-500 animate-pulse'}`}
             >
               Reach
             </button>
@@ -587,7 +897,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
           >
             <button 
               onClick={() => { setView('contact'); scrollToTop(); }}
-              className="gold-gradient px-6 py-3 rounded-xl text-black font-black text-[10px] uppercase tracking-widest hover:shadow-[0_0_20px_rgba(197,160,89,0.3)] transition-all"
+              className="gold-gradient px-6 py-3 rounded-xl text-black font-black text-[10px] uppercase tracking-widest hover:shadow-[0_0_20px_rgba(197,160,89,0.3)] transition-all cursor-pointer"
             >
               Get Briefed
             </button>
@@ -612,7 +922,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
                 setView(item.id as any);
                 scrollToTop();
             }}
-            className={`relative group p-3 rounded-xl transition-all ${
+            className={`relative group p-3 rounded-xl transition-all cursor-pointer ${
               view === item.id
                 ? 'bg-gold text-black shadow-[0_0_20px_rgba(197,160,89,0.4)]'
                 : 'text-zinc-500 hover:text-gold hover:bg-white/5'
@@ -699,8 +1009,11 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
                 </div>
 
                 <div className="mt-12 flex items-center justify-between pt-8 border-t border-white/5">
-                  <p className="text-[10px] text-zinc-500 font-bold tracking-widest uppercase">OCK GLOBAL LIMITED</p>
-                  <button className="gold-gradient px-8 py-3 text-black font-bold text-[10px] uppercase tracking-widest rounded-xl">
+                  <p className="text-[10px] text-zinc-500 font-bold tracking-widest uppercase font-mono">OCK GLOBAL LIMITED</p>
+                  <button 
+                    onClick={() => handleInitiateBrief(selectedProject)}
+                    className="gold-gradient px-8 py-3 text-black font-extrabold text-[10px] uppercase tracking-widest rounded-xl hover:shadow-[0_0_25px_rgba(197,160,89,0.5)] active:scale-95 transition-all cursor-pointer font-sans duration-300"
+                  >
                     Initiate Brief
                   </button>
                 </div>
@@ -886,31 +1199,54 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
             
             {/* Services Bento Grid (Left 8 cols) */}
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="md:col-span-2 p-1 border-b border-gold/20 mb-4">
+              <div className="md:col-span-2 border-b border-gold/20 mb-4 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <h4 className="text-gold font-black tracking-[0.5em] text-[10px] uppercase">Core Capabilities</h4>
+                <div className="flex bg-[#050505] p-1 border border-white/5 rounded-xl self-start sm:self-center">
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'tech', label: 'Tech' },
+                    { id: 'branding', label: 'Branding' }
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setServicesFilter(t.id as any)}
+                      className={`px-4 py-1.5 rounded-lg text-[9px] font-bold tracking-widest uppercase transition-all cursor-pointer ${
+                        servicesFilter === t.id
+                          ? 'bg-gold text-black font-extrabold shadow-sm'
+                          : 'text-zinc-500 hover:text-zinc-300'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               
-              {SERVICES.map((service, idx) => (
-                <motion.div 
-                  key={service.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group relative bg-zinc-900/40 backdrop-blur-md border border-white/5 p-6 rounded-2xl hover:border-gold/30 transition-all duration-500 overflow-hidden"
-                >
-                  <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-                    {React.cloneElement(service.icon as React.ReactElement, { className: "w-20 h-20" })}
-                  </div>
-                  <div className="relative z-10">
-                    <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center mb-4 group-hover:bg-gold transition-colors duration-500">
-                      {React.cloneElement(service.icon as React.ReactElement, { className: "w-5 h-5 text-gold group-hover:text-black transition-colors" })}
+              <AnimatePresence mode="popLayout">
+                {filteredServices.map((service, idx) => (
+                  <motion.div 
+                    key={service.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3, delay: idx * 0.05 }}
+                    className="group relative bg-zinc-900/40 backdrop-blur-md border border-white/5 p-6 rounded-2xl hover:border-gold/30 transition-all duration-500 overflow-hidden"
+                  >
+                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
+                      {React.cloneElement(service.icon as React.ReactElement, { className: "w-20 h-20" })}
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2 tracking-tight group-hover:text-gold transition-colors">{service.name}</h3>
-                    <p className="text-zinc-500 text-xs leading-relaxed font-light">{service.description}</p>
-                  </div>
-                </motion.div>
-              ))}
+                    <div className="relative z-10">
+                      <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center mb-4 group-hover:bg-gold transition-colors duration-500">
+                        {React.cloneElement(service.icon as React.ReactElement, { className: "w-5 h-5 text-gold group-hover:text-black transition-colors" })}
+                      </div>
+                      <h3 className="text-lg font-bold text-white mb-2 tracking-tight group-hover:text-gold transition-colors">{service.name}</h3>
+                      <p className="text-zinc-500 text-xs leading-relaxed font-light">{service.description}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
 
               {/* Specialization Highlight */}
               <div className="md:col-span-2 bg-gradient-to-r from-gold/10 to-transparent border border-gold/20 p-6 rounded-2xl flex items-center justify-between group">
@@ -1076,7 +1412,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
                         </div>
                       </div>
 
-                      <div className="pt-6">
+                      <div className="pt-6 space-y-3">
                         <button
                           type="button"
                           onClick={handleApplyConfig}
@@ -1084,8 +1420,15 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
                         >
                           Synchronize Parameters to Intake →
                         </button>
+                        <button
+                          type="button"
+                          onClick={handleDownloadConfigPNG}
+                          className="w-full py-3.5 bg-black hover:bg-zinc-900 border border-white/15 hover:border-gold/40 text-gold font-bold text-[10px] uppercase tracking-[0.2em] rounded-xl transition-all flex items-center justify-center gap-2 hover:shadow-[0_0_15px_rgba(197,160,89,0.15)]"
+                        >
+                          <Download className="w-3.5 h-3.5 text-gold shrink-0" /> Download Configuration PNG
+                        </button>
                         <p className="text-[7.5px] font-mono text-zinc-600 text-center mt-2.5 uppercase tracking-widest">
-                          Injects configuration data into the Reach briefing core
+                          Injects configuration data into the Reach briefing core & exports visual specs
                         </p>
                       </div>
                     </div>
@@ -1403,10 +1746,13 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
                         </div>
 
                         <div className="flex gap-3">
-                          <button className="flex-1 py-3 bg-gold text-black font-black text-[10px] uppercase tracking-widest rounded-xl">
+                          <button 
+                            onClick={() => { setView('portfolio'); setSelectedMember(null); scrollToTop(); }}
+                            className="flex-1 py-3 bg-gold hover:bg-[#dfba7a] text-black font-black text-[10px] uppercase tracking-widest rounded-xl transition-all cursor-pointer hover:shadow-[0_0_15px_rgba(197,160,89,0.35)] active:scale-95"
+                          >
                             Full Portfolio
                           </button>
-                          <button className="p-3 border border-white/10 rounded-xl text-white hover:text-gold hover:border-gold transition-colors">
+                          <button className="p-3 border border-white/10 rounded-xl text-white hover:text-gold hover:border-gold transition-all cursor-pointer active:scale-95">
                             <Linkedin className="w-4 h-4" />
                           </button>
                         </div>
@@ -1502,7 +1848,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
         <div className="mt-32 text-center">
           <button 
              onClick={() => { setView('home'); scrollToTop(); }}
-             className="px-12 py-5 bg-gold text-black font-black text-xs uppercase tracking-[0.3em] rounded-2xl hover:shadow-[0_0_30px_rgba(197,160,89,0.3)] transition-all"
+             className="px-12 py-5 bg-gold hover:bg-[#dfba7a] text-black font-black text-xs uppercase tracking-[0.3em] rounded-2xl hover:shadow-[0_0_35px_rgba(197,160,89,0.5)] active:scale-95 transition-all cursor-pointer"
           >
             Return to Nexus
           </button>
@@ -1518,48 +1864,73 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
       className="pt-52 pb-32 px-6"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="mb-20">
-          <h2 className="text-gold font-bold tracking-[0.5em] text-xs uppercase mb-4">CAPABILITIES ECOSYSTEM</h2>
-          <h3 className="text-5xl md:text-7xl font-black tracking-tight text-white leading-none">
-            Defining the <br /> <span className="text-gold">Future Frontier.</span>
-          </h3>
+        <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h2 className="text-gold font-bold tracking-[0.5em] text-xs uppercase mb-4">CAPABILITIES ECOSYSTEM</h2>
+            <h3 className="text-5xl md:text-7xl font-black tracking-tight text-white leading-none">
+              Defining the <br /> <span className="text-gold">Future Frontier.</span>
+            </h3>
+          </div>
+          <div className="flex bg-[#050505] p-1 border border-white/5 rounded-xl self-start md:self-auto">
+            {[
+              { id: 'all', label: 'All Services' },
+              { id: 'tech', label: 'Tech Systems' },
+              { id: 'branding', label: 'Branding & Design' }
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setServicesFilter(t.id as any)}
+                className={`px-4 py-2 rounded-lg text-[9px] font-bold tracking-widest uppercase transition-all cursor-pointer ${
+                  servicesFilter === t.id
+                    ? 'bg-gold text-black font-extrabold shadow-sm'
+                    : 'text-zinc-500 hover:text-zinc-300'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES.map((s) => (
-            <motion.div 
-              key={s.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -10 }}
-              onClick={() => setSelectedProject(s)}
-              className="bg-[#141414] border border-white/5 rounded-3xl overflow-hidden group shadow-2xl cursor-pointer"
-            >
-              <div className="aspect-video relative overflow-hidden">
-                <img 
-                  src={s.image} 
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
-                  alt={s.name}
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors" />
-                <div className="absolute top-4 right-4 p-3 bg-black/80 backdrop-blur-md rounded-xl text-gold border border-gold/20">
-                  {s.icon}
+          <AnimatePresence mode="popLayout">
+            {filteredServices.map((s) => (
+              <motion.div 
+                key={s.id}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                whileHover={{ y: -10 }}
+                onClick={() => setSelectedProject(s)}
+                className="bg-[#141414] border border-white/5 rounded-3xl overflow-hidden group shadow-2xl cursor-pointer"
+              >
+                <div className="aspect-video relative overflow-hidden">
+                  <img 
+                    src={s.image} 
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
+                    alt={s.name}
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors" />
+                  <div className="absolute top-4 right-4 p-3 bg-black/80 backdrop-blur-md rounded-xl text-gold border border-gold/20">
+                    {s.icon}
+                  </div>
                 </div>
-              </div>
-              <div className="p-8">
-                <h4 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">{s.name}</h4>
-                <p className="text-zinc-500 text-sm leading-relaxed mb-6 font-light">{s.description}</p>
-                <button 
-                  onClick={(e) => { e.stopPropagation(); setSelectedProject(s); }}
-                  className="text-[10px] font-bold text-gold tracking-widest uppercase border-b border-gold/20 pb-1 group-hover:border-gold transition-all"
-                >
-                  View Project Scope
-                </button>
-              </div>
-            </motion.div>
-          ))}
+                <div className="p-8">
+                  <h4 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">{s.name}</h4>
+                  <p className="text-zinc-500 text-sm leading-relaxed mb-6 font-light">{s.description}</p>
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); setSelectedProject(s); }}
+                    className="text-[10px] font-bold text-gold tracking-widest uppercase border-b border-gold/20 pb-1 group-hover:border-gold transition-all"
+                  >
+                    View Project Scope
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
 
         {/* Dynamic Visual Tech Stack Matrix */}
@@ -1655,7 +2026,7 @@ Assigned Computing Threads: ${configValues.threads} Dedicated Core Threads`;
           </div>
           <button 
             onClick={() => { setView('home'); scrollToTop(); }}
-            className="px-10 py-4 border-2 border-gold text-gold font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-gold hover:text-black transition-all shadow-[0_0_30px_rgba(197,160,89,0.1)]"
+            className="px-10 py-4 border-2 border-gold text-gold font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-gold hover:text-black transition-all shadow-[0_0_30px_rgba(197,160,89,0.1)] cursor-pointer active:scale-95"
           >
             Return to Core System
           </button>
@@ -2143,6 +2514,30 @@ Assigned Strategist: ${bookingExecutive}`;
 </footer>
 
 <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-gold/5 to-transparent pointer-events-none" />
+
+{/* WHATSAPP FLOATING ACTION CORRIDOR */}
+<motion.div 
+  className="fixed bottom-6 right-6 z-50 md:bottom-8 md:right-8 flex items-center gap-3"
+  initial={{ opacity: 0, scale: 0.8, y: 20 }}
+  animate={{ opacity: 1, scale: 1, y: 0 }}
+  transition={{ delay: 1, duration: 0.5 }}
+>
+  <motion.a 
+    href="https://wa.me/2347035260890?text=Hello%20OCK%20Global%2C%20I%20would%20like%20to%20initiate%20a%20strategic%20briefing/consultation%20with%20the%20Executive%20Council."
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group flex items-center gap-3 bg-black/95 hover:bg-black border border-gold/30 hover:border-gold px-4 py-3 rounded-full shadow-[0_0_25px_rgba(197,160,89,0.15)] hover:shadow-[0_0_35px_rgba(197,160,89,0.3)] transition-all cursor-pointer font-sans"
+  >
+    <div className="flex flex-col text-right pl-2 select-none">
+      <span className="text-[8px] font-mono font-black text-gold tracking-widest uppercase">Direct Ingress</span>
+      <span className="text-[10px] text-white/90 font-bold tracking-tight group-hover:text-gold transition-colors">WhatsApp Secure Briefing</span>
+    </div>
+    <div className="relative w-10 h-10 rounded-full bg-zinc-900 border border-gold/40 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black transition-all">
+      <span className="absolute inset-0 rounded-full border border-gold/40 animate-ping opacity-40 scale-105 pointer-events-none" />
+      <MessageSquare className="w-5 h-5 shrink-0" />
+    </div>
+  </motion.a>
+</motion.div>
 </div>
 );
 }
